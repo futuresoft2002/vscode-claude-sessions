@@ -1,0 +1,12 @@
+# vsix 패키징에서 제외할 것들.
+# 없으면 .docs/ .claude/ 까지 전부 확장에 딸려 들어간다.
+
+.docs/**
+.claude/**
+.vscode/**
+.git/**
+.gitignore
+.vscodeignore
+resources/make-icon.py
+*.vsix
+**/*.map
