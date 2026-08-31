@@ -13,6 +13,12 @@ Claude Code 세션을 **그룹·핀·색상·이모지**로 정리하는 VSCode 
 > "Claude"와 "Claude Code"는 Anthropic PBC의 상표이며, 여기서는 이 확장이 무엇과 함께
 > 쓰이는지 가리키기 위해서만 쓴다.
 
+| 사이드바 | 우클릭 메뉴 |
+|:--:|:--:|
+| <img src="https://raw.githubusercontent.com/futuresoft2002/vscode-claude-sessions/main/docs/images/sidebar.png" width="320" alt="그룹·핀·색상·이모지로 정리된 세션 목록"> | <img src="https://raw.githubusercontent.com/futuresoft2002/vscode-claude-sessions/main/docs/images/context-menu.png" width="320" alt="커서 위치에 뜨는 우클릭 메뉴 — 색상 스와치와 이모지를 메뉴 안에서 바로 고른다"> |
+
+<sub>샘플 데이터로 렌더링한 실제 화면. `docs/shoot.js` 로 재생성할 수 있다.</sub>
+
 ## 왜 TreeView가 아니라 웹뷰인가
 
 VSCode 기본 TreeView는 두 가지 제약이 있다.
@@ -95,6 +101,12 @@ official extension's files.
 > **This is an unofficial community extension.** It is not built, endorsed, or sponsored
 > by Anthropic. "Claude" and "Claude Code" are trademarks of Anthropic PBC, used here only
 > to indicate what this extension is meant to be used with.
+
+| Sidebar | Context menu |
+|:--:|:--:|
+| <img src="https://raw.githubusercontent.com/futuresoft2002/vscode-claude-sessions/main/docs/images/sidebar.png" width="320" alt="Session list organized by groups, pins, colors and emoji"> | <img src="https://raw.githubusercontent.com/futuresoft2002/vscode-claude-sessions/main/docs/images/context-menu.png" width="320" alt="Context menu opening at the cursor, with color swatches and emoji picked inline"> |
+
+<sub>The real UI rendered with sample data. Regenerate with `docs/shoot.js`. **The interface is currently Korean-only.**</sub>
 
 ## Why a webview instead of a TreeView
 

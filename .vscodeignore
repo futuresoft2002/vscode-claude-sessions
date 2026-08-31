@@ -3,6 +3,7 @@
 # 실제로 Playwright 스크린샷 500KB 가 딸려 들어간 적이 있다.
 
 .docs/**
+docs/**
 .claude/**
 .vscode/**
 .git/**

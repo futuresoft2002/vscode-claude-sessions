@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  /* VSCode Dark Modern 테마의 실제 값 — 웹뷰가 상속받는 변수들 */
+  :root {
+    --vscode-font-family: -apple-system, BlinkMacSystemFont, "Segoe WPC", "Segoe UI", system-ui, "Ubuntu", "Droid Sans", sans-serif;
+    --vscode-font-size: 13px;
+    --vscode-foreground: #cccccc;
+    --vscode-errorForeground: #f85149;
+    --vscode-focusBorder: #0078d4;
+
+    --vscode-sideBar-background: #181818;
+    --vscode-editorWidget-background: #202020;
+    --vscode-editorWidget-border: #454545;
+
+    --vscode-input-background: #313131;
+    --vscode-input-foreground: #cccccc;
+    --vscode-input-border: #3c3c3c;
+    --vscode-input-placeholderForeground: #989898;
+    --vscode-inputOption-activeBackground: #2489db;
+
+    --vscode-list-activeSelectionBackground: #04395e;
+    --vscode-list-hoverBackground: #2a2d2e;
+    --vscode-list-inactiveSelectionBackground: #37373d;
+    --vscode-list-dropBackground: #383b3d;
+
+    --vscode-menu-background: #1f1f1f;
+    --vscode-menu-foreground: #cccccc;
+    --vscode-menu-border: #454545;
+    --vscode-menu-selectionBackground: #0078d4;
+    --vscode-menu-selectionForeground: #ffffff;
+    --vscode-menu-separatorBackground: #454545;
+
+    --vscode-toolbar-hoverBackground: #383b3d;
+    --vscode-editor-findMatchHighlightBackground: rgba(234, 92, 0, 0.33);
+  }
+  html, body { background: var(--vscode-sideBar-background); }
+</style>
+<link rel="stylesheet" href="../media/style.css">
+</head>
+<body>
+  <div id="toolbar">
+    <div id="searchWrap">
+      <input id="search" type="text" placeholder="제목 · 세션ID 로 검색" spellcheck="false">
+      <button id="clearSearch" class="iconBtn hidden" title="지우기">✕</button>
+    </div>
+    <button id="deepSearch" class="iconBtn" title="대화 내용까지 검색">⌕</button>
+    <button id="newGroup" class="iconBtn" title="새 그룹">＋</button>
+    <button id="refresh" class="iconBtn" title="새로고침">⟳</button>
+  </div>
+  <div id="status" class="hidden"></div>
+  <div id="tree" tabindex="0"></div>
+  <div id="ctx" class="menu hidden"></div>
+
+  <script>
+    // 웹뷰 호스트 API 스텁 — 확장 쪽으로 나가는 메시지는 버린다
+    window.__sent = [];
+    window.acquireVsCodeApi = function () {
+      return {
+        postMessage: (m) => { window.__sent.push(m); },
+        getState: () => undefined,
+        setState: () => {},
+      };
+    };
+  </script>
+  <script src="../media/main.js"></script>
+  <script>
+    // 확장이 보내는 state 메시지를 그대로 흉내낸다 (extension.js:151 참고)
+    const MIN = 60 * 1000, HOUR = 60 * MIN, DAY = 24 * HOUR;
+    const now = Date.now();
+    const S = (id, title, ago, cwd, msgs) => ({
+      sessionId: id,
+      filePath: '/home/dev/.claude/projects/' + cwd.replace(/\//g, '-') + '/' + id + '.jsonl',
+      title, firstPrompt: title, aiTitle: title,
+      cwd, gitBranch: 'main', messageCount: msgs,
+      mtimeMs: now - ago, size: msgs * 4096,
+    });
+
+    const sessions = [
+      S('a1c4f8e2-7b3d-4e91-8f52-6d0a9c1b3e47', '결제 웹훅 재시도 로직 구현', 12 * MIN, '/home/dev/checkout-api', 84),
+      S('b2d5a9f3-8c4e-4f02-9a63-7e1b0d2c4f58', 'Stripe 이벤트 서명 검증 버그', 47 * MIN, '/home/dev/checkout-api', 31),
+      S('c3e6b0a4-9d5f-4013-ab74-8f2c1e3d5a69', '주문 상태 머신 리팩터링', 3 * HOUR, '/home/dev/checkout-api', 156),
+      S('d4f7c1b5-ae60-4124-bc85-903d2f4e6b7a', 'OpenAPI 스펙에서 타입 생성', 5 * HOUR, '/home/dev/checkout-api', 42),
+      S('e508d2c6-bf71-4235-cd96-a14e3051c8b2', 'v0.2 릴리스 노트 초안', 26 * HOUR, '/home/dev/checkout-api', 19),
+      S('f619e3d7-c082-4346-de07-b25f4162d9c3', '재고 동기화 크론 타임아웃', 2 * DAY, '/home/dev/checkout-api', 67),
+      S('071af4e8-d193-4457-ef18-c3605273ead4', 'Postgres 인덱스 튜닝', 4 * DAY, '/home/dev/checkout-api', 95),
+      S('182b05f9-e2a4-4568-f029-d4716384fbe5', '레거시 배치 스크립트 정리', 11 * DAY, '/home/dev/checkout-api', 23),
+    ];
+
+    const meta = {
+      pins: ['a1c4f8e2-7b3d-4e91-8f52-6d0a9c1b3e47'],
+      archive: ['182b05f9-e2a4-4568-f029-d4716384fbe5'],
+      names: {
+        'c3e6b0a4-9d5f-4013-ab74-8f2c1e3d5a69': '주문 상태 머신 — 설계 확정본',
+        '071af4e8-d193-4457-ef18-c3605273ead4': 'DB 인덱스 튜닝 (진행중)',
+      },
+      colors: {
+        'a1c4f8e2-7b3d-4e91-8f52-6d0a9c1b3e47': '#57ab5a',
+        'b2d5a9f3-8c4e-4f02-9a63-7e1b0d2c4f58': '#e5534b',
+        'c3e6b0a4-9d5f-4013-ab74-8f2c1e3d5a69': '#4d8ee8',
+        '071af4e8-d193-4457-ef18-c3605273ead4': '#d9b03a',
+      },
+      emojis: {
+        'b2d5a9f3-8c4e-4f02-9a63-7e1b0d2c4f58': '🔥',
+        'e508d2c6-bf71-4235-cd96-a14e3051c8b2': '📌',
+        '071af4e8-d193-4457-ef18-c3605273ead4': '⭐',
+      },
+      groups: {
+        'b2d5a9f3-8c4e-4f02-9a63-7e1b0d2c4f58': '결제 버그',
+        'f619e3d7-c082-4346-de07-b25f4162d9c3': '결제 버그',
+        'c3e6b0a4-9d5f-4013-ab74-8f2c1e3d5a69': 'v0.2 릴리스',
+        'e508d2c6-bf71-4235-cd96-a14e3051c8b2': 'v0.2 릴리스',
+      },
+      groupNames: ['결제 버그', 'v0.2 릴리스'],
+      collapsed: [],
+    };
+
+    window.dispatchEvent(new MessageEvent('message', {
+      data: { type: 'state', sessions, meta, allProjects: false, contentHits: null },
+    }));
+  </script>
+</body>
+</html>
