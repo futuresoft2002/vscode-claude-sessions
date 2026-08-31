@@ -1,5 +1,5 @@
 {
-  "name": "claude-sessions",
+  "name": "claude-sessions-sidebar",
   "displayName": "Claude 세션",
   "description": "Claude Code 세션을 그룹·핀·색상·이모지로 정리하는 사이드바",
   "version": "0.1.0",

@@ -8,3 +8,8 @@ node_modules/
 
 # 내부 운영 메모 — 공개 리포에 담지 않는다
 .docs/
+
+# Playwright MCP 가 작업 디렉터리에 뿌리는 스냅샷·스크린샷
+.playwright-mcp/
+page-*.png
+page-*.yml

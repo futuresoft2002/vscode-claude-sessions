@@ -1,5 +1,6 @@
 # vsix 패키징에서 제외할 것들.
-# 없으면 .docs/ .claude/ 까지 전부 확장에 딸려 들어간다.
+# .vscodeignore 는 .gitignore 를 참고하지 않는다. 여기에 없으면 전부 들어간다 —
+# 실제로 Playwright 스크린샷 500KB 가 딸려 들어간 적이 있다.
 
 .docs/**
 .claude/**
@@ -10,3 +11,9 @@
 resources/make-icon.py
 *.vsix
 **/*.map
+
+# 확장과 무관한 이미지·산출물 (resources/ 만 예외)
+.playwright-mcp/**
+/*.png
+/*.jpg
+/*.yml

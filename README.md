@@ -66,14 +66,14 @@ transcript 파싱 결과는 `globalStorage/scan-cache.json`에 mtime+size 키로
 마켓플레이스에서 **Claude 세션**을 검색하거나:
 
 ```bash
-code --install-extension futuresoft2002.claude-sessions
+code --install-extension futuresoft2002.claude-sessions-sidebar
 ```
 
 ## 소스에서 빌드
 
 ```bash
 npx --yes @vscode/vsce package
-code --install-extension claude-sessions-0.1.0.vsix --force
+code --install-extension claude-sessions-sidebar-0.1.0.vsix --force
 ```
 
 그 다음 `Developer: Reload Window`.
@@ -151,14 +151,14 @@ None. It uses only `vscode`, `node:fs`, `node:path`, `node:os`, and `node:readli
 Search the marketplace for **Claude 세션**, or:
 
 ```bash
-code --install-extension futuresoft2002.claude-sessions
+code --install-extension futuresoft2002.claude-sessions-sidebar
 ```
 
 ## Build from source
 
 ```bash
 npx --yes @vscode/vsce package
-code --install-extension claude-sessions-0.1.0.vsix --force
+code --install-extension claude-sessions-sidebar-0.1.0.vsix --force
 ```
 
 Then run `Developer: Reload Window`.
