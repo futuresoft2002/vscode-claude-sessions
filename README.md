@@ -1,3 +1,7 @@
+<a id="korean"></a>
+
+**한국어** · [English](#english)
+
 # Claude 세션
 
 Claude Code 세션을 **그룹·핀·색상·이모지**로 정리하는 VSCode 사이드바.
@@ -73,3 +77,88 @@ code --install-extension claude-sessions-0.1.0.vsix --force
 ```
 
 그 다음 `Developer: Reload Window`.
+
+---
+
+<a id="english"></a>
+
+[한국어](#korean) · **English**
+
+# Claude Sessions
+
+A VSCode sidebar that organizes Claude Code sessions with **groups, pins, colors, and emoji**.
+
+It runs alongside the official `anthropic.claude-code` extension, and opens sessions by
+calling that extension's own `claude-vscode.editor.open` command. It never touches the
+official extension's files.
+
+> **This is an unofficial community extension.** It is not built, endorsed, or sponsored
+> by Anthropic. "Claude" and "Claude Code" are trademarks of Anthropic PBC, used here only
+> to indicate what this extension is meant to be used with.
+
+## Why a webview instead of a TreeView
+
+VSCode's built-in TreeView has two limitations:
+
+- Text input is limited to `showInputBox`, which **always appears at the top center** of the window. There is no API to position it.
+- Colors are restricted to **registered theme color IDs**. Arbitrary HEX values are not possible.
+
+So the whole sidebar is drawn as a webview, the same approach the official Claude extension
+takes. The result:
+
+- The context menu opens **at the cursor**
+- Group names are typed **inside that menu** — no jumping to the top of the window
+- Colors are arbitrary HEX (10 in the default palette)
+
+## Features
+
+| Feature | How |
+|---|---|
+| Create a group (folder) | Toolbar `＋`, or right-click empty space / a group |
+| Move into a group | Right-click → group, or **drag** onto a group header |
+| Rename | Right-click → Rename (**inline edit** in the row) |
+| Color | Right-click → click a swatch (changes the label text color) |
+| Emoji tag | Right-click → click an emoji (round tag before the label) |
+| Pin to top | Right-click → Pin. The pinned group always stays at the top |
+| Archive | Right-click → Archive. Moves to the archived group at the bottom |
+| Search | Title · **session ID** |
+| Full-text search | Toggle the toolbar `⌕` to search conversation content and show excerpts |
+| All projects | Right-click empty space → show all projects |
+
+## How titles are chosen
+
+Same priority order as the official sidebar —
+`custom > AI-generated > last prompt > summary > first prompt`.
+
+Using the first prompt alone makes every session the app auto-generates from a fixed
+template show up under the same name, so they all look like duplicates. Subagent sessions
+(`isSidechain`) are excluded from the list.
+
+## Where data is stored
+
+Pins, names, colors, emoji, and groups live in VSCode `globalState` (local).
+`setKeysForSync` is never called, so none of it syncs to the cloud.
+
+Parsed transcript results are cached in `globalStorage/scan-cache.json`, keyed by
+mtime + size. Only the first scan is expensive; after that it is just a stat.
+
+## Network
+
+None. It uses only `vscode`, `node:fs`, `node:path`, `node:os`, and `node:readline`.
+
+## Install
+
+Search the marketplace for **Claude 세션**, or:
+
+```bash
+code --install-extension futuresoft2002.claude-sessions
+```
+
+## Build from source
+
+```bash
+npx --yes @vscode/vsce package
+code --install-extension claude-sessions-0.1.0.vsix --force
+```
+
+Then run `Developer: Reload Window`.
